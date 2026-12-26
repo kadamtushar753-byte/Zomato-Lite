@@ -67,7 +67,15 @@ Returns `404` if the restaurant does not exist. Otherwise:
   "cuisine": "Indian",
   "area": "Sector 32",
   "averageRating": 4.3,
+  "averagePercent": 86,
   "totalReviews": 3,
+  "ratingBreakdown": [
+    { "stars": 5, "count": 1, "percentage": 33 },
+    { "stars": 4, "count": 2, "percentage": 67 },
+    { "stars": 3, "count": 0, "percentage": 0 },
+    { "stars": 2, "count": 0, "percentage": 0 },
+    { "stars": 1, "count": 0, "percentage": 0 }
+  ],
   "latestReview": { "id": 3, "rating": 4, "comment": "Solid. Would repeat.", "createdAt": "..." },
   "reviews": [
     { "id": 2, "rating": 4, "comment": "Good, but slow service", "createdAt": "..." },
@@ -76,7 +84,9 @@ Returns `404` if the restaurant does not exist. Otherwise:
 }
 ```
 
-`reviews` excludes the latest review so the page never prints it twice. With no reviews, the response is `averageRating: null`, `totalReviews: 0`, `latestReview: null`, `reviews: []`.
+`reviews` excludes the latest review so the page never prints it twice. `averagePercent` is the rounded share of a perfect 5-star score (for the score ring), and `ratingBreakdown` lists every star level from 5 down to 1 with its count and rounded percentage of all reviews. Both are computed fresh from the stored reviews on every request — nothing extra is stored in the database.
+
+With no reviews, the response has `averageRating: null`, `averagePercent: 0`, `totalReviews: 0`, `ratingBreakdown` with zero counts and percentages, `latestReview: null`, and `reviews: []`.
 
 ## Environment
 
@@ -87,3 +97,12 @@ DATABASE_URL=postgresql://...
 ```
 
 Add the same key in the Vercel project settings before deploying.
+
+## Design & photo credits
+
+The interface uses a warm editorial palette, Fraunces for display type, Geist for body copy, and backend-supplied numbers for the rating ring and star-mix bars.
+
+Food photography is stored locally in `public/images/` and credited on the page footer:
+
+- `burrito-hero.jpg` — [“Burrito al pastor - Bacalar QR.jpg”](https://commons.wikimedia.org/wiki/File:Burrito_al_pastor_-_Bacalar_QR.jpg) by Bernard DUPONT, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
+- `burrito-detail.jpg` — [“Kolkata Rolls.jpg”](https://commons.wikimedia.org/wiki/File:Kolkata_Rolls.jpg) by Satyajit Dhawale (Satyajit888), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

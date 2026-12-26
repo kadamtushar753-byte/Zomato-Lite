@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Fraunces, Geist } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -7,12 +7,19 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
     default: "Zomato Lite",
     template: "%s · Zomato Lite",
   },
-  description: "Reviews for Ludhiana Burrito.",
+  description:
+    "Real diner reviews for Ludhiana Burrito in Sector 32. See the rating mix and add your own review.",
 };
 
 export default function RootLayout({
@@ -22,7 +29,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} font-sans antialiased`}>
+      <body
+        className={`${geistSans.variable} ${fraunces.variable} font-sans antialiased`}
+      >
         {children}
       </body>
     </html>

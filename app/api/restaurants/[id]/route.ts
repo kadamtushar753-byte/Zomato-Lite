@@ -81,13 +81,42 @@ export async function GET(
       stats.averageRating === null
         ? null
         : Math.round(Number(stats.averageRating) * 10) / 10;
+    const totalReviews = Number(stats.totalReviews);
+    const averagePercent =
+      averageRating === null ? 0 : Math.round((averageRating / 5) * 100);
+
+    // Infographic data is also computed fresh; the frontend only prints it.
+    const groupedRatings = await sql`
+      SELECT rating AS stars, COUNT(*)::int AS count
+      FROM reviews
+      WHERE restaurant_id = ${restaurantId}
+      GROUP BY rating
+      ORDER BY rating DESC
+    `;
+
+    const countsByStars = new Map(
+      groupedRatings.map((row) => [Number(row.stars), Number(row.count)]),
+    );
+
+    const ratingBreakdown = [5, 4, 3, 2, 1].map((stars) => {
+      const count = countsByStars.get(stars) ?? 0;
+
+      return {
+        stars,
+        count,
+        percentage:
+          totalReviews === 0 ? 0 : Math.round((count / totalReviews) * 100),
+      };
+    });
 
     return NextResponse.json({
       name: restaurant.name,
       cuisine: restaurant.cuisine,
       area: restaurant.area,
       averageRating,
-      totalReviews: Number(stats.totalReviews),
+      averagePercent,
+      totalReviews,
+      ratingBreakdown,
       latestReview: latestRow ? toReview(latestRow as ReviewRow) : null,
       reviews: olderRows.map(toReview),
     });

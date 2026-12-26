@@ -1,24 +1,40 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f7f4ee;
-  --foreground: #1f1d1a;
-  --muted: #766f65;
-  --surface: #fcfaf6;
-  --line: #e4ddd2;
-  --accent: #bd5b36;
-  --accent-soft: #f2e7dc;
+  --background: #f4eddf;
+  --foreground: #201b15;
+  --ink-soft: #4d4338;
+  --muted: #7b6e60;
+  --surface: #fffbf3;
+  --line: #e5d8c5;
+  --accent: #c64a28;
+  --accent-dark: #a63a1d;
+  --accent-soft: #f4dccc;
+  --saffron: #e9a23b;
+  --saffron-soft: #f8e8c8;
+  --cream: #fff8ec;
+  --leaf: #486b4f;
+  --leaf-soft: #dde7d8;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-ink: var(--foreground);
+  --color-ink-soft: var(--ink-soft);
   --color-muted: var(--muted);
   --color-surface: var(--surface);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
   --color-accent-soft: var(--accent-soft);
+  --color-saffron: var(--saffron);
+  --color-saffron-soft: var(--saffron-soft);
+  --color-cream: var(--cream);
+  --color-leaf: var(--leaf);
+  --color-leaf-soft: var(--leaf-soft);
   --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-fraunces);
 }
 
 * {
@@ -27,11 +43,13 @@
 
 html {
   background: var(--background);
+  scroll-behavior: smooth;
 }
 
 body {
   min-height: 100vh;
-  background: var(--background);
+  background-color: var(--background);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23201b15' fill-opacity='.055'/%3E%3C/svg%3E");
   color: var(--foreground);
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
@@ -43,6 +61,28 @@ textarea {
 }
 
 ::selection {
-  background: var(--accent-soft);
+  background: var(--saffron-soft);
   color: var(--foreground);
+}
+
+.eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 650;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
