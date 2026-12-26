@@ -104,5 +104,5 @@ The interface uses a warm editorial palette, Fraunces for display type, Geist fo
 
 Food photography is stored locally in `public/images/` and credited on the page footer:
 
-- `burrito-hero.jpg` — [“Burrito al pastor - Bacalar QR.jpg”](https://commons.wikimedia.org/wiki/File:Burrito_al_pastor_-_Bacalar_QR.jpg) by Bernard DUPONT, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
-- `burrito-detail.jpg` — [“Kolkata Rolls.jpg”](https://commons.wikimedia.org/wiki/File:Kolkata_Rolls.jpg) by Satyajit Dhawale (Satyajit888), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- `burrito-plate.jpg` — [“A burrito cut in half on a plate”](https://unsplash.com/photos/a-burrito-cut-in-half-on-a-plate-BqV9zOdio6A) by Snappr, [Unsplash License](https://unsplash.com/license).
+- `steak-wrap.jpg` — [“Steak wrap with spinach tortilla”](https://unsplash.com/photos/a-sandwich-on-a-cutting-board-UEuZZIl6vg4) by Andrew Relf, [Unsplash License](https://unsplash.com/license).

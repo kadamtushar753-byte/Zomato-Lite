@@ -260,8 +260,8 @@ export function ReviewForm({ restaurantId }: { restaurantId: string }) {
           <div className="relative mt-7 overflow-hidden rounded-[24px] border border-white/10 bg-white/5">
             <div className="relative aspect-[4/3]">
               <Image
-                src="/images/burrito-detail.jpg"
-                alt="Close-up of a warm wrap packed with fresh vegetables and spice"
+                src="/images/steak-wrap.jpg"
+                alt="A sliced spinach-tortilla wrap filled with steak, greens, cucumber and avocado on a wooden board"
                 fill
                 priority
                 sizes="(min-width: 1024px) 390px, (min-width: 640px) 560px, 100vw"
@@ -453,14 +453,14 @@ export function ReviewForm({ restaurantId }: { restaurantId: string }) {
         <span>
           Photo:{" "}
           <a
-            href="https://commons.wikimedia.org/wiki/File:Kolkata_Rolls.jpg"
+            href="https://unsplash.com/photos/a-sandwich-on-a-cutting-board-UEuZZIl6vg4"
             target="_blank"
             rel="noreferrer"
             className="underline decoration-line underline-offset-2 transition-colors hover:text-ink"
           >
-            Satyajit Dhawale
+            Andrew Relf
           </a>{" "}
-          (CC BY-SA 4.0)
+          (Unsplash)
         </span>
       </footer>
     </main>

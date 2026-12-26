@@ -67,23 +67,23 @@ function FooterCredits() {
       <span>
         Photos:{" "}
         <a
-          href="https://commons.wikimedia.org/wiki/File:Burrito_al_pastor_-_Bacalar_QR.jpg"
+          href="https://unsplash.com/photos/a-burrito-cut-in-half-on-a-plate-BqV9zOdio6A"
           target="_blank"
           rel="noreferrer"
           className="underline decoration-line underline-offset-2 transition-colors hover:text-ink"
         >
-          Bernard DUPONT
+          Snappr
         </a>{" "}
-        (CC BY-SA 2.0) ·{" "}
+        (Unsplash) ·{" "}
         <a
-          href="https://commons.wikimedia.org/wiki/File:Kolkata_Rolls.jpg"
+          href="https://unsplash.com/photos/a-sandwich-on-a-cutting-board-UEuZZIl6vg4"
           target="_blank"
           rel="noreferrer"
           className="underline decoration-line underline-offset-2 transition-colors hover:text-ink"
         >
-          Satyajit Dhawale
+          Andrew Relf
         </a>{" "}
-        (CC BY-SA 4.0)
+        (Unsplash)
       </span>
     </footer>
   );
@@ -274,8 +274,8 @@ export function RestaurantView({ restaurantId }: { restaurantId: string }) {
 
           <div className="relative aspect-[4/3] overflow-hidden rounded-[34px] border-[5px] border-surface bg-accent-soft shadow-[0_26px_60px_-28px_rgba(72,45,20,0.55)]">
             <Image
-              src="/images/burrito-hero.jpg"
-              alt="A burrito wrap served with tortilla chips, guacamole and salsa on a warm wooden table"
+              src="/images/burrito-plate.jpg"
+              alt="Two halves of a toasted burrito filled with rice, beans, cheese and meat on a terracotta plate with tortilla chips, guacamole and a spiced drink"
               fill
               priority
               sizes="(min-width: 1024px) 500px, (min-width: 640px) 560px, 100vw"
